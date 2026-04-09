@@ -79,7 +79,35 @@ async function requestAIRecommendation(context: ContextProfile, settings: AppSet
     });
 
     if (!response.ok) {
-      throw new Error(`AI request failed (${response.status}).`);
+      let providerMessage = '';
+      let providerCode = '';
+
+      try {
+        const errorPayload = (await response.json()) as {
+          error?: { message?: string; code?: string };
+        };
+        providerMessage = errorPayload.error?.message?.trim() ?? '';
+        providerCode = errorPayload.error?.code?.trim() ?? '';
+      } catch {
+        // Keep generic fallback if provider payload is not JSON.
+      }
+
+      const retryAfter = response.headers.get('Retry-After');
+
+      if (response.status === 429) {
+        const details = [
+          providerCode ? `code=${providerCode}` : '',
+          providerMessage,
+          retryAfter ? `retry-after=${retryAfter}s` : '',
+        ]
+          .filter(Boolean)
+          .join(' | ');
+
+        throw new Error(details ? `AI request failed (429): ${details}` : 'AI request failed (429): rate limit or quota exceeded.');
+      }
+
+      const details = [providerCode ? `code=${providerCode}` : '', providerMessage].filter(Boolean).join(' | ');
+      throw new Error(details ? `AI request failed (${response.status}): ${details}` : `AI request failed (${response.status}).`);
     }
 
     const json = (await response.json()) as Record<string, unknown>;

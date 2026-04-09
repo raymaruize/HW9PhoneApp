@@ -7,6 +7,8 @@
     "start": "react-native start",
     "ios": "react-native run-ios",
     "typecheck": "tsc --noEmit",
+    "bundle:ios": "react-native bundle --platform ios --dev false --entry-file index.js --bundle-output ios/main.jsbundle --assets-dest ios --reset-cache",
+    "build:ios": "npm run bundle:ios && xcodebuild -workspace ios/PoetryCompanion.xcworkspace -scheme PoetryCompanion -configuration Debug -destination 'generic/platform=iOS Simulator' build",
     "backend": "node backend/server.js",
     "backend:health": "node -e \"fetch('http://localhost:3000/health').then(r=>r.text()).then(t=>console.log(t)).catch(e=>{console.error(e.message);process.exit(1)})\""
   },

@@ -72,7 +72,9 @@ If you want AI recommendations, turn on AI in Settings and provide:
 
 ## My Reflection
 
-TODO: Add your own 1–2 sentence reflection about what surprised you in mobile development.
+For this part, the phone app development actually surprised me; the simulator and the actual app give me different results. I was talking with my professor, who gave me really good feedback on that.
+
+When I was on the simulator, the location service was not ideal and the time service was also not working. However, as I put it on my phone, the location service works. At the same time, I spent less time than I imagined connecting my OpenAI APIs to get it to work. I thought it was going to take a longer time, but it is quite easy.
 
 ## Notes
 
